@@ -1,6 +1,6 @@
 import { router } from '@kit.ArkUI'
 import { LOGIN_INFO, LoginInfoResponse } from '../../common/constants'
-import { batteryInfo, deviceInfo } from '@kit.BasicServicesKit'
+import { batteryInfo, deviceInfo } from '@kit.BasicServicesKit'//电池信息，设备信息
 import { hidebug } from '@kit.PerformanceAnalysisKit'
 import { statfs } from '@kit.CoreFileKit'
 
