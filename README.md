@@ -143,7 +143,7 @@ src
 
 1. **环境**：DevEco Studio 5.x + **HarmonyOS SDK 5.0.0 (API 12)**，并登录华为开发者账号。
 2. **打开工程**：选择本目录（不是 `entry`）。
-3. **签名**：`build-profile.json5` 里的 `signingConfigs` 指向的是本机证书路径，**换机器必须重新生成** —— 在 `File > Project Structure > Signing Configs` 勾选「Automatically generate signature」即可。
+3. **签名**：仓库里的 `build-profile.json5` 已把 `signingConfigs` 留空（证书路径与密钥库口令不随仓库分发），首次打开后到 `File > Project Structure > Signing Configs` 勾选「Automatically generate signature」，由本机自动生成即可。**提交代码前请勿把 `signingConfigs` 这一段带进 git。**
 4. **包名**：`AppScope/app.json5` 的 `bundleName`（`com.itheima.hm_guardian_jiehaosu`）请改成你自己的唯一包名，否则可能与其他应用冲突。
 5. **地图 client_id**：`entry/src/main/module.json5` 的 `metadata.client_id` 需替换为你在 AGC（AppGallery Connect）创建的应用的 client_id，否则 Map Kit 相关能力不可用。
 6. **运行**：连接真机或启动模拟器（通讯录、日历、定位、传感器等能力建议用真机验证）。
@@ -156,6 +156,7 @@ src
 - **录音链路修复**：`AudioCapturerManager` 的 `writeData` 回调改为同步 `stop()` / `release()`，去掉与回调签名不匹配的 `async`，避免文件读完后资源释放异常。
 - **设备信息页完善**：`MyTabsComp` 补充电池 / 设备信息相关调用与注释，便于阅读和继续扩展。
 - **依赖与构建**：同步更新 `oh-package-lock.json5`、`build-profile.json5`（模型 / SDK 版本对齐）。
+- **签名信息清理**：`build-profile.json5` 里的 `signingConfigs` 已清空，并重写了提交历史，把证书路径与密钥库口令字段从仓库中彻底移除（原先这些字段在公开仓库里被 GitGuardian 判为「密钥库密码泄露」）。
 
 > 待办：视频压缩、流量监控、网络测速等入口目前仍是占位（统一走 `common/dev` 的「开发中」提示）。
 
